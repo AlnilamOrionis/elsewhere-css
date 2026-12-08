@@ -1,0 +1,1367 @@
+/*FICHE DE PRES*/
+
+/* ==========================================
+   ELSEWHERE — FICHE DE PRÉSENTATION V6
+   Couleurs, contraste et typographies
+   ========================================== */
+
+
+/* 01 — PARAMÈTRES GÉNÉRAUX */
+
+.elsewhere-fiche {
+    --elsewhere-fiche-poissons-url: url('https://i47.servimg.com/u/f47/16/54/19/33/poisso12.png');
+    --elsewhere-fiche-banc-url: url('https://zupimages.net/up/26/47/ob3x.png');
+
+    --elsewhere-fiche-texte-clair: var(--colorfontAldou1);
+    --elsewhere-fiche-texte-actif: var(--colorfontAldou1);
+    --elsewhere-fiche-texte-don: var(--colorfontAldou1);
+    --elsewhere-fiche-texte-nom: var(--colorfontAldou1);
+    --elsewhere-fiche-separateur: var(--colorAldou3);
+
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: 700px;
+    height: 450px;
+    margin: 20px auto;
+    padding: 0;
+    overflow: visible;
+
+    background: transparent;
+    color: var(--elsewhere-fiche-texte-clair);
+
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: left;
+}
+
+
+/* ADAPTATION AU MODE SOMBRE */
+
+[data-color-scheme="dark"] .elsewhere-fiche,
+.elsewhere-fiche[data-color-scheme="dark"] {
+  --elsewhere-fiche-poissons-url: url('https://i47.servimg.com/u/f47/16/54/19/33/poisso13.png');
+  
+    --elsewhere-fiche-texte-clair: var(--colorfontAldou1);
+    --elsewhere-fiche-texte-actif: var(--colorfontAldou1);
+    --elsewhere-fiche-texte-don: var(--colorAldou3);
+    --elsewhere-fiche-texte-nom: var(--colorAldou3);
+    --elsewhere-fiche-separateur: var(--colorfontAldou1);
+}
+
+
+.elsewhere-fiche,
+.elsewhere-fiche * {
+    box-sizing: border-box;
+}
+
+.elsewhere-fiche img {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    max-width: none;
+    box-shadow: none;
+}
+
+
+/* Correction des retours automatiques Forumactif */
+
+.elsewhere-fiche > br,
+.elsewhere-fiche-navigation > br,
+.elsewhere-fiche-contenu > br,
+.elsewhere-fiche-page > br,
+.elsewhere-fiche-ligne > br,
+.elsewhere-fiche-joueur > br,
+.elsewhere-fiche-don > br,
+.elsewhere-fiche-limites > br {
+    display: none !important;
+}
+
+
+/* 02 — RECTANGLE PRINCIPAL FONCÉ */
+
+.elsewhere-fiche::before {
+    content: "";
+    position: absolute;
+
+    top: 28px;
+    left: 60px;
+
+    width: 575px;
+    height: 329px;
+
+    background: var(--colorAldou3);
+    border-radius: 13px;
+
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* 03 — PORTRAIT DU PERSONNAGE */
+
+.elsewhere-fiche-portrait {
+    position: absolute;
+
+    top: 5px;
+    left: 22px;
+
+    width: 170px;
+    height: 370px;
+
+    z-index: 4;
+}
+
+
+/* Support décoratif derrière le portrait */
+
+.elsewhere-fiche-portrait::before {
+    content: "";
+    position: absolute;
+
+    top: 24px;
+    left: -15px;
+
+    width: 182px;
+    height: 362px;
+
+    background: var(--colorAldou4);
+    border-radius: 15px;
+
+    z-index: -1;
+}
+
+
+/* Cadre incliné servant de masque */
+
+.elsewhere-fiche-portrait-image {
+    position: relative;
+    display: block;
+
+    width: 170px;
+    height: 370px;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+    border-radius: 12px;
+
+    transform: skewX(-4.5deg);
+    transform-origin: center center;
+
+    background: var(--colorAldou3);
+}
+
+
+/* Image élargie et centrée */
+
+.elsewhere-fiche .elsewhere-fiche-portrait-image img {
+    position: absolute ;
+    display: block ;
+
+    top: 50%  ;
+    left: 50%  ;
+
+    right: auto  ;
+    bottom: auto ;
+
+    width: 220px;
+    min-width: 220px;
+    max-width: none;
+
+    height: 370px;
+    min-height: 370px;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    border-radius: 0;
+
+    object-fit: cover ;
+    object-position: center center;
+
+    transform: translate(-50%, -50%) skewX(4.5deg);
+    transform-origin: center center;
+
+    box-shadow: none;
+}
+
+
+/* 04 — NOM DU PERSONNAGE */
+
+.elsewhere-fiche .elsewhere-fiche-nom {
+    position: absolute;
+
+    top: 0;
+    left: 226px;
+
+    width: 460px;
+    height: 55px;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    font-synthesis: none;
+
+    line-height: 0.85;
+    letter-spacing: -1px;
+
+    color: var(--elsewhere-fiche-texte-nom);
+
+    text-transform: uppercase;
+    text-align: left;
+
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+
+    z-index: 5;
+}
+
+
+/* 05 — BOUTONS RADIO */
+
+.elsewhere-fiche > input[type="radio"] {
+    position: absolute;
+
+    top: 65px;
+    left: 225px;
+
+    width: 1px;
+    height: 1px;
+
+    margin: 0;
+    padding: 0;
+
+    opacity: 0;
+    clip-path: inset(50%);
+}
+
+
+/* 06 — NAVIGATION */
+
+.elsewhere-fiche-navigation {
+    position: absolute;
+
+    top: 59px;
+    left: 217px;
+
+    width: 472px;
+    height: 34px;
+
+    padding: 4px;
+    margin: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 8px
+        1.15fr 8px
+        1fr 8px
+        1fr 8px
+        1fr 8px
+        0.8fr 8px
+        1.3fr;
+
+    align-items: center;
+    gap: 0;
+
+    background: var(--colorAldou2);
+    border-radius: 13px;
+
+    z-index: 6;
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-navigation label {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    height: 26px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    border-radius: 9px;
+
+    background: transparent;
+    color: var(--elsewhere-fiche-texte-clair);
+
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    font-synthesis: none;
+
+    line-height: 1;
+    letter-spacing: -0.3px;
+
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-navigation label:hover {
+    color: var(--colorAldou5);
+}
+
+
+/* Étoiles entre les onglets */
+
+.elsewhere-fiche-etoile {
+    display: block;
+
+    width: 8px;
+
+    font-size: 10px;
+    line-height: 1;
+
+    color: var(--elsewhere-fiche-separateur);
+
+    text-align: center;
+    pointer-events: none;
+}
+
+
+/* 07 — ONGLET ACTIF */
+
+.elsewhere-fiche .elsewhere-fiche-radio-1:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-1,
+
+.elsewhere-fiche .elsewhere-fiche-radio-2:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-2,
+
+.elsewhere-fiche .elsewhere-fiche-radio-3:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-3,
+
+.elsewhere-fiche .elsewhere-fiche-radio-4:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-4,
+
+.elsewhere-fiche .elsewhere-fiche-radio-5:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-5,
+
+.elsewhere-fiche .elsewhere-fiche-radio-6:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-6,
+
+.elsewhere-fiche .elsewhere-fiche-radio-7:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-tab-7 {
+    background: var(--colorAldou3);
+    color: var(--elsewhere-fiche-texte-actif);
+    font-weight: 400;
+}
+
+
+/* Étoiles masquées autour de l'onglet actif */
+
+.elsewhere-fiche-radio-1:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-1,
+
+.elsewhere-fiche-radio-2:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-1,
+
+.elsewhere-fiche-radio-2:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-2,
+
+.elsewhere-fiche-radio-3:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-2,
+
+.elsewhere-fiche-radio-3:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-3,
+
+.elsewhere-fiche-radio-4:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-3,
+
+.elsewhere-fiche-radio-4:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-4,
+
+.elsewhere-fiche-radio-5:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-4,
+
+.elsewhere-fiche-radio-5:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-5,
+
+.elsewhere-fiche-radio-6:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-5,
+
+.elsewhere-fiche-radio-6:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-6,
+
+.elsewhere-fiche-radio-7:checked ~
+.elsewhere-fiche-navigation .elsewhere-fiche-etoile-6 {
+    visibility: hidden;
+}
+
+
+/* 08 — CADRE DE CONTENU AU PREMIER PLAN */
+
+.elsewhere-fiche-contenu {
+    position: absolute;
+
+    top: 119px;
+    left: 170px;
+
+    width: 418px;
+    height: 256px;
+
+    padding: 0;
+    margin: 0;
+
+    background: var(--colorAldou2);
+    border-radius: 7px;
+
+    overflow: hidden;
+
+    text-align: left;
+    color: var(--elsewhere-fiche-texte-clair);
+
+    z-index: 2;
+}
+
+
+.elsewhere-fiche-page {
+    display: none;
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 17px 25px 17px 45px;
+    margin: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    overflow-wrap: anywhere;
+
+    color: var(--elsewhere-fiche-texte-clair);
+
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+
+    line-height: 1.4;
+    text-align: left;
+
+    scrollbar-width: thin;
+    scrollbar-color: var(--elsewhere-fiche-separateur) transparent;
+}
+
+
+.elsewhere-fiche-page p {
+    margin: 0 0 12px;
+    padding: 0;
+
+    font-size: 11px;
+    line-height: 1.4;
+
+    text-align: left;
+    color: var(--elsewhere-fiche-texte-clair);
+}
+
+
+/* Affichage de la rubrique sélectionnée */
+
+.elsewhere-fiche-radio-1:checked ~
+.elsewhere-fiche-contenu .elsewhere-fiche-page-1,
+
+.elsewhere-fiche-radio-2:checked ~
+.elsewhere-fiche-contenu .elsewhere-fiche-page-2,
+
+.elsewhere-fiche-radio-3:checked ~
+.elsewhere-fiche-contenu .elsewhere-fiche-page-3,
+
+.elsewhere-fiche-radio-4:checked ~
+.elsewhere-fiche-contenu .elsewhere-fiche-page-4,
+
+.elsewhere-fiche-radio-5:checked ~
+.elsewhere-fiche-contenu .elsewhere-fiche-page-5,
+
+.elsewhere-fiche-radio-6:checked ~
+.elsewhere-fiche-contenu .elsewhere-fiche-page-6,
+
+.elsewhere-fiche-radio-7:checked ~
+.elsewhere-fiche-contenu .elsewhere-fiche-page-7 {
+    display: block;
+}
+
+
+/* 09 — BARRE DE DÉFILEMENT */
+
+.elsewhere-fiche-page::-webkit-scrollbar {
+    width: 4px;
+}
+
+.elsewhere-fiche-page::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.elsewhere-fiche-page::-webkit-scrollbar-thumb {
+    background: var(--elsewhere-fiche-separateur);
+    border-radius: 10px;
+}
+
+
+/* 10 — INFORMATIONS DU PROFIL */
+
+.elsewhere-fiche-ligne {
+    display: block;
+
+    width: 100%;
+    min-height: 29.5px;
+    height: auto;
+
+    margin: 0;
+    padding: 7px 0 6px;
+
+    border: 0;
+    border-bottom: 1px solid var(--elsewhere-fiche-separateur);
+
+    color: var(--elsewhere-fiche-texte-clair);
+
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+
+    line-height: 16px;
+    text-align: left;
+
+    white-space: normal;
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-ligne b {
+    display: inline;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--elsewhere-fiche-texte-clair);
+
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    font-synthesis: none;
+
+    line-height: inherit;
+    text-transform: uppercase;
+}
+
+
+/* 11 — FUNFACT ET MAISON */
+
+.elsewhere-fiche-page-3,
+.elsewhere-fiche-page-4 {
+    padding: 17px 0 15px 45px;
+}
+
+
+.elsewhere-fiche-banniere {
+    display: block;
+
+    width: 100%;
+    height: 76px;
+
+    margin: 0 0 15px;
+    padding: 0;
+
+    border-radius: 13px 0 0 13px;
+
+    object-fit: cover;
+    object-position: center;
+
+    background: var(--colorAldou3);
+}
+
+
+.elsewhere-fiche-texte {
+    display: block;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: left;
+    color: var(--elsewhere-fiche-texte-clair);
+}
+
+
+.elsewhere-fiche-page-3 .elsewhere-fiche-texte,
+.elsewhere-fiche-page-4 .elsewhere-fiche-texte {
+    padding: 0 25px 0 0;
+}
+
+
+/* 12 — DONS */
+
+.elsewhere-fiche-page-6 {
+    padding: 17px 25px 15px 45px;
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-don {
+    display: block;
+
+    margin: 0 0 3px;
+    padding: 0;
+
+    font-size: 11px;
+    line-height: 1.4;
+
+    text-align: left;
+    color: var(--elsewhere-fiche-texte-clair);
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-don:last-child {
+    margin-bottom: 0;
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-don > b {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 88px;
+    height: 25px;
+
+    margin: 0 0 8px;
+    padding: 0;
+
+    border-radius: 13px;
+
+    background: var(--colorAldou4);
+    color: var(--elsewhere-fiche-texte-don);
+
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    font-synthesis: none;
+
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-don-2 > b {
+    background: var(--colorAldou3);
+    color: var(--elsewhere-fiche-texte-actif);
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-don-3 > b {
+    background: var(--colorAldou4);
+    color: var(--elsewhere-fiche-texte-don);
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-don .elsewhere-fiche-texte {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* 13 — INFORMATIONS DU JOUEUR */
+
+.elsewhere-fiche-page-7 {
+    padding: 17px 38px 15px 45px;
+}
+
+
+.elsewhere-fiche-joueur {
+    display: flex;
+
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 74px;
+
+    margin: 0 0 5px;
+    padding: 0;
+}
+
+
+.elsewhere-fiche-avatar {
+    position: relative;
+
+    flex: 0 0 73px;
+
+    width: 73px;
+    height: 73px;
+}
+
+
+.elsewhere-fiche-avatar::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 13px;
+    background: var(--colorAldou4);
+}
+
+
+.elsewhere-fiche-avatar img {
+    position: absolute;
+
+    top: 6px;
+    left: 7px;
+
+    width: 65px;
+    height: 65px;
+
+    border-radius: 13px;
+    object-fit: cover;
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-pseudo {
+    flex: 1;
+    min-width: 0;
+
+    color: var(--elsewhere-fiche-texte-clair);
+
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 30px;
+    font-weight: 400;
+    font-synthesis: none;
+
+    line-height: 1.1;
+
+    text-transform: uppercase;
+    text-align: left;
+}
+
+.elsewhere-fiche-page-3 .elsewhere-fiche-funfact-images {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.elsewhere-fiche-page-3 .elsewhere-fiche-funfact-images img {
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+
+/* 14 — POISSONS BLEUS À DROITE */
+
+.elsewhere-fiche::after {
+    content: "";
+    position: absolute;
+
+    top: 275px;
+    left: 545px;
+
+    width: 125px;
+    height: 125px;
+
+    right: auto;
+    bottom: auto;
+
+    background-image: var(--elsewhere-fiche-poissons-url);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+
+/* 15 — BANC DE POISSONS À GAUCHE */
+
+.elsewhere-fiche-banc {
+    position: absolute;
+    display: block;
+
+    top: 320px;
+    left: 15px;
+
+    width: 300px;
+    height: 120px;
+
+    background: transparent;
+    background-image: var(--elsewhere-fiche-banc-url);
+    background-size: contain;
+    background-position: left top;
+    background-repeat: no-repeat;
+
+    -webkit-mask: none;
+    mask: none;
+
+    opacity: 1;
+
+    z-index: 3;
+    pointer-events: none;
+}
+
+
+/* 16 — PROTECTION CONTRE LES COULEURS FORUMACTIF */
+
+.elsewhere-fiche .elsewhere-fiche-ligne,
+.elsewhere-fiche .elsewhere-fiche-ligne *,
+.elsewhere-fiche .elsewhere-fiche-texte,
+.elsewhere-fiche .elsewhere-fiche-texte *,
+.elsewhere-fiche .elsewhere-fiche-page p,
+.elsewhere-fiche .elsewhere-fiche-page p *,
+.elsewhere-fiche .elsewhere-fiche-pseudo {
+    color: var(--elsewhere-fiche-texte-clair) !important;
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-nom {
+    color: var(--elsewhere-fiche-texte-nom) !important;
+}
+
+
+/* 17 — QUARTIER DE RÉSIDENCE */
+
+.elsewhere-fiche-quartier {
+    margin: 0 25px 12px 8px;
+    padding: 0 0 8px;
+
+    border-bottom: 1px solid var(--elsewhere-fiche-separateur);
+
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+
+    color: var(--elsewhere-fiche-texte-clair);
+    text-align: left;
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-quartier b {
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    font-synthesis: none;
+
+    text-transform: uppercase;
+
+    color: var(--elsewhere-fiche-texte-clair);
+}
+
+
+/* 18 — LIMITES DES DONS */
+
+.elsewhere-fiche .elsewhere-fiche-limites {
+    display: block;
+
+    margin: 6px 0 0;
+    padding: 5px 0 0;
+
+    border-top: 1px solid var(--elsewhere-fiche-separateur);
+
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+
+    line-height: 1.4;
+
+    color: var(--elsewhere-fiche-texte-clair);
+    text-align: left;
+}
+
+
+.elsewhere-fiche .elsewhere-fiche-limites b {
+    display: inline;
+
+    font-family: var(--fontAldou2), sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    font-synthesis: none;
+
+    text-transform: uppercase;
+
+    color: var(--elsewhere-fiche-texte-clair);
+}
+
+
+/* 19 — PROTECTION TYPOGRAPHIQUE POIRET ONE */
+
+.elsewhere-fiche .elsewhere-fiche-navigation label,
+.elsewhere-fiche .elsewhere-fiche-navigation label *,
+.elsewhere-fiche .elsewhere-fiche-ligne > b,
+.elsewhere-fiche .elsewhere-fiche-don > b,
+.elsewhere-fiche .elsewhere-fiche-quartier > b,
+.elsewhere-fiche .elsewhere-fiche-limites > b,
+.elsewhere-fiche .elsewhere-fiche-nom,
+.elsewhere-fiche .elsewhere-fiche-pseudo {
+    font-weight: 400;
+    font-synthesis: none;
+    text-shadow: none;
+}
+
+/* RENFORCEMENT DES INTITULÉS */
+
+.elsewhere-fiche label,
+.elsewhere-fiche b,
+.elsewhere-fiche strong {
+    font-weight: 400;
+    font-synthesis: none;
+    -webkit-text-stroke: 0.3px currentColor;
+}
+
+/* Le menu créé par le JavaScript reste caché hors tablette. */
+.elsewhere-fiche .elsewhere-fiche-menu-tablette {
+  display: none;
+}
+
+/* 20 — FICHE DE PRÉSENTATION ELSEWHERE V6 */
+
+@media (min-width: 2500px) {
+  .elsewhere-fiche {
+    zoom: 1.4;
+  }
+  
+  .elsewhere-fiche .elsewhere-fiche-page,
+  .elsewhere-fiche .elsewhere-fiche-page p,
+  .elsewhere-fiche .elsewhere-fiche-ligne,
+  .elsewhere-fiche .elsewhere-fiche-don,
+  .elsewhere-fiche .elsewhere-fiche-quartier,
+  .elsewhere-fiche .elsewhere-fiche-limites {
+    font-size: 10px;
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-ligne b,
+  .elsewhere-fiche .elsewhere-fiche-quartier b,
+  .elsewhere-fiche .elsewhere-fiche-limites b 
+  .elsewhere-fiche .elsewhere-fiche-don > b{
+    font-size: 12px;
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-pseudo {
+    font-size: 22px;
+  }
+}
+
+/* 21 — RESPONSIVE GRAND ECRAN */
+
+@media (min-width: 1651px) and (max-width: 2499px) {
+  .elsewhere-fiche {
+    --avance: clamp(0, calc((100vw - 1650px) / 849px), 1);
+    --portrait: calc(155px + 15px * var(--avance));
+    --nav-left: calc(165px + 52px * var(--avance));
+    --fond-left: calc(70px - 10px * var(--avance));
+    --fond-max: calc(610px - 35px * var(--avance));
+    --fond-retrait: calc(90px - 10px * var(--avance));
+
+    width: 100%;
+    max-width: 700px;
+    zoom: calc(1 + 0.4 * var(--avance));
+  }
+
+  .elsewhere-fiche-portrait,
+  .elsewhere-fiche-portrait-image {
+    width: var(--portrait);
+  }
+
+  .elsewhere-fiche-portrait::before {
+    width: calc(var(--portrait) + 12px);
+  }
+
+  .elsewhere-fiche::before {
+    left: var(--fond-left);
+    width: min(var(--fond-max), calc(100% - var(--fond-retrait)));
+    height: calc(345px - 16px * var(--avance));
+  }
+
+  .elsewhere-fiche-navigation {
+    left: var(--nav-left);
+    width: min(
+      calc(689px - var(--nav-left)),
+      calc(100% - var(--nav-left) - 10px)
+    );
+  }
+
+  .elsewhere-fiche-contenu {
+    width: min(418px, calc(100% - 205px));
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-page {
+    padding-left: calc(30px + 15px * var(--avance));
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-nom {
+    width: min(460px, calc(100% - 236px));
+    font-size: calc(26px + 6px * var(--avance));
+  }
+
+.elsewhere-fiche::after {
+  top: calc(300px - 25px * var(--avance));
+  left: auto;
+  right: clamp(-25px, calc(-276.1px + 12.25vw), 30px);
+}
+
+  .elsewhere-fiche .elsewhere-fiche-page,
+  .elsewhere-fiche .elsewhere-fiche-page p,
+  .elsewhere-fiche .elsewhere-fiche-ligne,
+  .elsewhere-fiche .elsewhere-fiche-don,
+  .elsewhere-fiche .elsewhere-fiche-quartier,
+  .elsewhere-fiche .elsewhere-fiche-limites {
+    font-size: calc(11px - 1px * var(--avance));
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-don > b {
+    font-size: calc(17px - 5px * var(--avance));
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-pseudo {
+    font-size: calc(30px - 8px * var(--avance));
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1650px) {
+  .elsewhere-fiche-portrait,
+.elsewhere-fiche-portrait-image {
+  width: 155px;
+}
+
+.elsewhere-fiche .elsewhere-fiche-page {
+  padding-left: 30px;
+}
+
+.elsewhere-fiche-portrait::before {
+  width: 167px;
+}
+  
+  .elsewhere-fiche {
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .elsewhere-fiche::before {
+  left: 65px;
+  width: min(610px, calc(100% - 90px));
+  height: 340px;
+  }
+
+  .elsewhere-fiche-navigation {
+  left: 165px;
+  width: min(524px, calc(100% - 175px));
+  }
+
+  .elsewhere-fiche-contenu {
+    width: min(418px, calc(100% - 205px));
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-nom {
+    width: min(460px, calc(100% - 236px));
+    font-size: 26px;
+  }
+
+  .elsewhere-fiche::after {
+  top: 300px;
+  left: auto;
+  right: -25px;
+  }
+}
+
+/* Sur ordinateur, la fiche et le cadre de contenu suivent le texte affiché. */
+@media (min-width: 901px) {
+  .elsewhere-fiche {
+    display: flow-root;
+    height: auto;
+    min-height: 450px;
+  }
+
+  .elsewhere-fiche-contenu {
+    position: relative;
+    top: auto;
+    left: auto;
+    height: auto;
+    min-height: 256px;
+    margin: 119px 0 75px 170px;
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-page {
+    position: relative;
+    inset: auto;
+    height: auto;
+    overflow: visible;
+  }
+}
+
+/* 22 — RESPONSIVE TABLETTE*/
+
+@media (max-width: 900px) {
+  .elsewhere-fiche {
+    margin-top: 0;
+    width: min(100%, 790px);
+    height: auto;
+    display: flow-root;
+    zoom: 1;
+  }
+
+  .elsewhere-fiche::before {
+  top: 80px;
+  left: 43%;
+  width: 45%;
+  height: 310px;
+  }
+
+  .elsewhere-fiche-portrait {
+    top: 44px;
+    left: 11%;
+    width: 160px;
+    height: auto;
+    aspect-ratio: 170 / 370;
+  }
+
+  .elsewhere-fiche-portrait::before {
+    top: 6%;
+    left: -16%;
+    width: calc(100% + 12px);
+    height: 96%;
+  }
+
+  .elsewhere-fiche-portrait-image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-portrait-image img {
+    width: calc(100% + 50px);
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-nom {
+  top: 420px;
+  left: auto;
+  right: calc(60% + 15px);
+  width: 170px;
+  height: auto;
+  justify-content: flex-end;
+  text-align: right;
+  font-size: 22px;
+  line-height: 1.1;
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-navigation,
+  [data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-navigation {
+    top: 86px;
+    left: 43%;
+    width: calc(45% - 6px);
+    height: 48px;
+    display: block;
+    overflow: visible;
+    background: transparent;
+  }
+
+  /* Anciens onglets cachés sur tablette */
+  .elsewhere-fiche .elsewhere-fiche-navigation > label,
+  .elsewhere-fiche .elsewhere-fiche-navigation > .elsewhere-fiche-etoile {
+    display: none;
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-menu-tablette {
+    display: block;
+    position: relative;
+  }
+
+  .elsewhere-fiche-menu-tablette summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    min-height: 40px;
+    margin-left: auto;
+    padding: 5px 12px;
+    border-radius: 10px;
+    background: var(--colorAldou2);
+    color: var(--colorfontAldou1);
+    font: 20px var(--fontAldou2), sans-serif;
+    text-transform: uppercase;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .elsewhere-fiche-menu-tablette summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .elsewhere-fiche-menu-tablette summary::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  .elsewhere-fiche-menu-tablette[open] summary::after {
+    transform: rotate(225deg);
+  }
+
+  .elsewhere-fiche-menu-tablette:not([open])
+  .elsewhere-fiche-menu-choix {
+    display: none;
+  }
+
+  .elsewhere-fiche-menu-tablette[open]
+  .elsewhere-fiche-menu-choix {
+    position: absolute;
+    z-index: 20;
+    top: 10px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    width: 120px;
+    padding: 7px;
+    border-radius: 10px;
+    background: var(--colorAldou4);
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-menu-choix label {
+    height: 24px;
+    font-family: var(--fontAldou1), sans-serif;
+    font-size: 11px;
+  }
+
+  .elsewhere-fiche-contenu {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 58%;
+  height: auto;
+  min-height: 360px;
+  margin: 140px 2% 50px 40%;
+  }
+  
+  .elsewhere-fiche .elsewhere-fiche-page,
+.elsewhere-fiche .elsewhere-fiche-page p,
+.elsewhere-fiche .elsewhere-fiche-ligne,
+.elsewhere-fiche .elsewhere-fiche-don,
+.elsewhere-fiche .elsewhere-fiche-quartier,
+.elsewhere-fiche .elsewhere-fiche-limites {
+  font-size: 12px;
+}
+
+  .elsewhere-fiche .elsewhere-fiche-page {
+    position: relative;
+    inset: auto;
+    height: auto;
+    overflow: visible;
+    padding: 24px 14px 14px 30px;
+  }
+
+  .elsewhere-fiche::after {
+    display: none;
+  }
+
+  .elsewhere-fiche-banc {
+  top: 400px;
+    left: 5%;
+  }
+}
+
+/* 23 — RESPONSIVE TEL */
+
+@media (max-width: 700px) {
+  .elsewhere-fiche-portrait {
+    left: 4%;
+    width: 135px;
+height: 348px;
+  }
+
+  .elsewhere-fiche-portrait::before {
+    width: calc(100% + 12px);
+    height: 96%;
+  }
+
+  .elsewhere-fiche-portrait-image {
+    width: 100%;
+    height: 100%;
+  }
+
+  .elsewhere-fiche .elsewhere-fiche-portrait-image img {
+    width: calc(100% + 45px);
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .elsewhere-fiche-banc {
+    left: -15px;
+  }
+}
+
+/* 24 — MODE SOMBRE */
+
+/* Prenom */
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-nom {
+    color: var(--colorAldou4) !important;
+    -webkit-text-stroke: 0;
+    font-weight: 400;
+    font-synthesis: none;
+    z-index: 10;
+}
+
+/* Grand cadre arrière */
+[data-color-scheme="dark"] .elsewhere-fiche::before {
+    background: var(--colorAldou0);
+}
+
+/* Cadre de contenu */
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-contenu {
+    background: var(--colorAldou2);
+}
+
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-navigation > label:hover {
+  color: var(--colorAldou4);
+}
+
+/* Onglet actif */
+[data-color-scheme="dark"] .elsewhere-fiche input:checked ~ .elsewhere-fiche-navigation label {
+    --elsewhere-fiche-fond-actif: var(--colorAldou0);
+}
+
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-1:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-1,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-2:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-2,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-3:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-3,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-4:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-4,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-5:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-5,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-6:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-6,
+[data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-radio-7:checked ~ .elsewhere-fiche-navigation .elsewhere-fiche-tab-7 {
+    background: var(--colorAldou0);
+}
+
+@media (min-width: 901px) {
+  [data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-navigation {
+    background: var(--colorAldou2);
+  }
+  [data-color-scheme="dark"] .elsewhere-fiche .elsewhere-fiche-menu-choix > label:hover {
+    color: var(--colorAldou1);
+  }
+}
